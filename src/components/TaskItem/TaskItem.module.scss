@@ -1,0 +1,57 @@
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px;
+    margin-bottom: 12px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+
+    transition: box-shadow 0.2s ease;
+}
+
+.item:hover {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+.buttonGroup {
+    display: flex;
+    gap: 10px;
+}
+
+.editBtn,
+.deleteBtn {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    transition: opacity 0.2s;
+}
+
+.editBtn {
+    background: #2563eb;
+}
+
+.deleteBtn {
+    background: #dc2626;
+}
+
+.editBtn:hover,
+.deleteBtn:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

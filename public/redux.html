@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redux-core</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+
+      .container {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+        width: 320px;
+      }
+
+      #value {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #2563eb;
+      }
+
+      .controls-btn {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      button {
+        padding: 10px;
+        font-size: 1rem;
+        font-weight: 500;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background-color: #fff;
+        color: #333;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      button:hover {
+        background-color: #f0f0f0;
+      }
+
+      button:active {
+        background-color: #e0e0e0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 id="value">0</h1>
+      <div class="controls-btn">
+        <button class="increase-btn">Increase</button>
+        <button class="decrease-btn">Decrease</button>
+        <button class="reset-btn">Reset</button>
+        <button class="unsubscribe-btn">Remove Listener</button>
+      </div>
+    </div>
+    <script type="module">
+      import { createStore } from "./redux.js";
+
+      function counterReducer(state = 0, action) {
+        switch (action.type) {
+          case "increase":
+            return state + 1;
+          case "decrease":
+            return state - 1;
+          case "reset":
+            return 0;
+          default:
+            return state;
+        }
+      }
+
+      const store = createStore(counterReducer);
+
+      const valueEl = document.querySelector("#value");
+      const increBtn = document.querySelector(".increase-btn");
+      const decreBtn = document.querySelector(".decrease-btn");
+      const resetBtn = document.querySelector(".reset-btn");
+      const unsubBtn = document.querySelector(".unsubscribe-btn");
+
+      function render() {
+        const state = store.getState();
+        valueEl.textContent = state;
+      }
+
+      render();
+
+      const unsubscribe = store.subscribe(render);
+
+      increBtn.addEventListener("click", () => {
+        store.dispatch({ type: "increase" });
+        console.log("State hiện tại:", store.getState());
+      });
+
+      decreBtn.addEventListener("click", () => {
+        store.dispatch({ type: "decrease" });
+        console.log("State hiện tại:", store.getState());
+      });
+
+      resetBtn.addEventListener("click", () => {
+        store.dispatch({ type: "reset" });
+        console.log("State hiện tại:", store.getState());
+      });
+
+      unsubBtn.addEventListener("click", () => {
+        unsubscribe();
+        console.log("Đã hủy đăng lý listener thành công");
+      });
+    </script>
+  </body>
+</html>
