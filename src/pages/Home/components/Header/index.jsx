@@ -11,14 +11,14 @@ function Header() {
           Home
         </Link>
 
-        <Link
-          to="./public/redux.html"
+        <a
+          href={`${import.meta.env.BASE_URL}redux.html`}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.link}
         >
           Redux
-        </Link>
+        </a>
       </nav>
     </header>
   );
